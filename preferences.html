@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Care updates preferences</title>
+<link rel="stylesheet" href="tokens.css">
+<script src="vendor/react.js"></script>
+<script src="vendor/react-dom.js"></script>
+<script src="bundle.js"></script>
+<style>
+html,body{background:#F4F5F6;min-height:100%}
+body{display:flex;justify-content:center}
+@media (max-width:430px){#root>div{width:100vw!important;height:100vh!important;height:100dvh!important}}
+
+body{margin:0}
+.ib{border:0;background:none;padding:0;width:44px;height:44px;color:#1F2124;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.ib:focus-visible,.sw:focus-visible,.lnk:focus-visible{outline:2px solid #2E67D1;outline-offset:2px}
+svg.i{width:24px;height:24px;fill:currentColor;stroke:none;flex-shrink:0}
+.scr{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;background:#fff}
+.scr::-webkit-scrollbar{display:none}
+.h1{margin:0;font-size:26px;line-height:33px;font-weight:600;letter-spacing:-.26px;color:#1F2124}
+.sub{margin:0;font-size:16px;line-height:24px;color:#404347}
+.p14{margin:0;font-size:14px;line-height:21px;color:#62686E}
+.hd{padding:8px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.fc{padding:8px 16px 24px}
+.fld{margin-bottom:24px}
+.lb{display:block;margin:0 0 4px;font-size:16px;line-height:24px;font-weight:600;color:#1F2124}
+.lb small{display:block;font-weight:400;font-size:14px;color:#62686E}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0}
+.chips [data-testid="kibble-patterns-chip-tap-target"]{min-height:0!important}
+.foot{flex-shrink:0;background:#fff;padding:16px;display:flex;flex-direction:column;gap:8px}
+.cards{display:flex;flex-direction:column;gap:12px}
+.swr{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:64px;padding:8px 0;border-top:1px solid #E4E7EA}
+.swr .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.swr .tx > span{font-size:16px;line-height:24px;color:#1F2124}
+.swr .tx p{margin:0;font-size:14px;line-height:21px;color:#62686E}
+.sw{position:relative;width:54px;height:30px;flex-shrink:0;border-radius:30px;border:2px solid #C9CFD4;background:#fff;cursor:pointer;padding:0}
+.sw span{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:22px;background:#3C4146;color:#fff;display:flex;align-items:center;justify-content:center;transition:left .15s}
+.sw span svg{width:14px;height:14px}
+.sw.on{background:#3C4146;border-color:#3C4146}
+.sw.on span{left:26px;background:#fff;color:#3C4146}
+.dots{display:flex;gap:6px;padding:0 16px}
+.dots i{flex:1;height:4px;border-radius:2px}
+.lnk{border:0;background:none;padding:0;min-height:44px;color:#2E67D1;font:600 16px/24px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+.sum{border:1px solid #C9CFD4;border-radius:8px;padding:0 16px}
+.sum div{padding:12px 0;display:flex;flex-direction:column;gap:2px}
+.sum div + div{border-top:1px solid #E4E7EA}
+@keyframes stepin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.stepin{animation:stepin .3s ease-out both}
+@media (prefers-reduced-motion:reduce){.stepin{animation:none}}
+
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1px solid #C9CFD4;border-radius:8px;background:#fff;padding:14px 16px;cursor:pointer;font-family:inherit;color:#1F2124}
+.opt.on{border:2px solid #3C4146;padding:13px 15px}
+.opt:focus-visible{outline:2px solid #2E67D1;outline-offset:2px}
+.opt .rd{width:20px;height:20px;border-radius:50%;border:2px solid #C9CFD4;flex-shrink:0;margin-top:2px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.opt.on .rd{border-color:#3C4146}.opt.on .rd i{width:10px;height:10px;border-radius:50%;background:#3C4146}
+.opt .tt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.opt .tt b{font-size:16px;line-height:24px;font-weight:600}
+.opt .tt span{font-size:14px;line-height:21px;color:#62686E}
+.opts{display:flex;flex-direction:column;gap:12px}
+.ta{width:100%;box-sizing:border-box;border:1px solid #C9CFD4;border-radius:8px;padding:12px;font:16px/24px inherit;font-family:inherit;min-height:72px;resize:none;color:#1F2124}
+.cnt{font-size:14px;line-height:21px;color:#62686E}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var IC = {"back": "M7.81 12L17.03 21.22C17.32 21.51 17.32 21.99 17.03 22.28C16.74 22.57 16.26 22.57 15.97 22.28L6.48 12.8C6.05 12.36 6.05 11.64 6.48 11.2L15.97 1.72C16.26 1.43 16.74 1.43 17.03 1.72C17.32 2.01 17.32 2.49 17.03 2.78L7.81 12Z", "chevR": "M9.24 16.7L13.32 11.94L9.24 7.18C8.97 6.86 9.01 6.39 9.32 6.12C9.64 5.85 10.11 5.89 10.38 6.2L14.67 11.21C15.03 11.63 15.03 12.25 14.67 12.67L10.38 17.68C10.11 17.99 9.64 18.03 9.32 17.76C9.01 17.49 8.97 17.02 9.24 16.7Z", "check": "M19.64 3.31C19.89 2.97 20.36 2.9 20.69 3.14C21.03 3.39 21.1 3.86 20.86 4.19L8.86 20.69C8.59 21.06 8.05 21.11 7.72 20.78L3.22 16.28C2.93 15.99 2.93 15.51 3.22 15.22C3.51 14.93 3.99 14.93 4.28 15.22L8.16 19.1L19.64 3.31Z"};
+(function () {
+  var R = window.React, h = R.createElement, K = window.RoverKibble;
+  function Svg(p) { return h("svg", { className: "i", viewBox: "0 0 24 24", style: p.style }, h("path", { d: p.d })); }
+  function IcCheck() { return h("svg", { width: 16, height: 16, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true" }, h("path", { d: IC.check })); }
+  function chip(id, label, sel, role, click) {
+    return h(K.Chip, { key: id, id: id, label: label, value: label, isSelected: sel, selectedIcon: IcCheck, role: role, onClick: click });
+  }
+  var FREQ = [
+    { id: "each", title: "Every update", desc: "Each photo and check off as it happens", rec: false },
+    { id: "few", title: "A few times a day", desc: "Two or three roundups of what is new", rec: true },
+    { id: "daily", title: "One daily summary", desc: "One evening note with everything", rec: false }
+  ];
+  function App() {
+    var a = R.useState(null), freq = a[0], setFreq = a[1];
+    var b = R.useState(["Medication"]), track = b[0], setTrack = b[1];
+    var c = R.useState("This stay only"), scope = c[0], setScope = c[1];
+    var d = R.useState(false), saved = d[0], setSaved = d[1];
+    function save() { setSaved(true); setTimeout(function () { setSaved(false); }, 2400); }
+    function toggle(o) { setTrack(track.indexOf(o) > -1 ? track.filter(function (x) { return x !== o; }) : track.concat([o])); }
+    var root = { style: { width: 390, height: 844, position: "relative", boxSizing: "border-box", display: "flex", flexDirection: "column", background: "#ffffff", color: "#1F2124", fontFamily: "var(--font-sans)", overflow: "hidden" } };
+    return h(K.BrandThemeProvider_WithGlobalStyles, null, h("div", root,
+      h("div", { style: { display: "flex", alignItems: "center", gap: 4, padding: "28px 8px 0", flexShrink: 0 } }, h("button", { className: "ib", "aria-label": "Back" }, h(Svg, { d: IC.back }))),
+      h("div", { className: "scr" },
+        h("div", { className: "hd" },
+          h(K.Heading, { size: "400", mb: "1x", webProps: { as: "h1" } }, "How and when you hear"),
+          h(K.Paragraph, { size: "200", mb: "0x", textColor: "secondary" }, "Choose what Gabriela tracks and when you hear about it.")),
+        h("div", { className: "fc", style: { paddingBottom: 24 } },
+          h("div", { style: { paddingBottom: 12 } }, h(K.Heading, { size: "300", mb: "0x", webProps: { as: "h2" } }, "What Gabriela tracks")),
+          h("div", { style: { background: "#F4F5F6", borderRadius: 8, padding: "12px 16px", display: "flex", gap: 12, alignItems: "flex-start", marginBottom: 24 } },
+            h(Svg, { d: IC.check, style: { marginTop: 2 } }),
+            h("div", { style: { display: "flex", flexDirection: "column", gap: 2 } },
+              h(K.Text, { size: "200", fontWeight: "semibold" }, "Photo updates with a short note"),
+              h(K.Text, { size: "100", textColor: "tertiary" }, "Always included"))),
+          h("div", null,
+            h("p", { className: "lb" }, "Anything else to track?", h("small", null, "Gabriela checks these off each time they happen. Skip them if photo updates are enough.")),
+            h("div", { className: "chips" }, ["Medication", "Meals", "Walks", "Potty breaks"].map(function (o) { return chip("track-" + o, o, track.indexOf(o) > -1, "checkbox", function () { toggle(o); }); })))),
+        h("div", { style: { height: 8, background: "#F4F5F6" } }),
+        h("div", { className: "fc", style: { paddingTop: 24 } },
+          h("div", { style: { paddingBottom: 12 } }, h(K.Heading, { size: "300", mb: "0x", webProps: { as: "h2" } }, "When you hear from us")),
+          h("div", { className: "fld" },
+            h("p", { className: "lb" }, "How often"),
+            h("div", { className: "opts" }, FREQ.map(function (o) {
+              var sel = freq === o.id;
+              return h("div", { key: o.id, style: { position: "relative" } },
+                o.rec ? h("div", { style: { position: "absolute", top: 14, right: 16, zIndex: 1, pointerEvents: "none" } }, h(K.Badge, { text: "Recommended", variant: "success", size: "small" })) : null,
+                h("button", { className: "opt" + (sel ? " on" : ""), role: "radio", "aria-checked": sel, onClick: function () { setFreq(o.id); } },
+                  h("span", { className: "rd" }, sel ? h("i") : null),
+                  h("span", { className: "tt" }, h("b", null, o.title), h("span", null, o.desc))));
+            }))),
+          h("div", { className: "fld" },
+            h("p", { className: "lb" }, "Apply to"),
+            h("div", { className: "chips" }, ["This stay only", "Future stays with Gabriela"].map(function (o) { return chip("scope-" + o, o, scope === o, "radio", function () { setScope(o); }); })),
+            h("div", { style: { paddingTop: 4 } }, h(K.Text, { size: "100", textColor: "tertiary" }, "You can change this later in Care updates."))))),
+      h("div", { className: "foot" }, h(K.Button, { variant: "primary", size: "default", fullWidth: true, onPress: save }, "Save preferences")),
+      saved ? h("div", { style: { position: "absolute", left: 16, right: 16, bottom: 96 } }, h(K.Toast, { severity: "success", placement: "inline" }, "Preferences saved")) : null));
+  }
+  window.ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+})();
+</script>
+</body>
+</html>
